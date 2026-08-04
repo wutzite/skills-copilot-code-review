@@ -6,13 +6,15 @@ A super simple FastAPI application that allows students to view and sign up for 
 
 - View all available extracurricular activities
 - Sign up for activities
+- View active school announcements
+- Manage announcements (teacher/admin login required)
 
 ## Getting Started
 
 1. Install the dependencies:
 
    ```
-   pip install fastapi uvicorn
+   pip install -r requirements.txt
    ```
 
 2. Run the application:
@@ -31,6 +33,11 @@ A super simple FastAPI application that allows students to view and sign up for 
 | ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
 | GET    | `/activities`                                                     | Get all activities with their details and current participant count |
 | POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| GET    | `/announcements`                                                  | Get active announcements for banner display                         |
+| GET    | `/announcements/all?teacher_username=<username>`                 | Get all announcements for admin management                          |
+| POST   | `/announcements?teacher_username=<username>`                     | Create an announcement (message, optional start date, expires date) |
+| PUT    | `/announcements/{announcement_id}?teacher_username=<username>`   | Update an announcement                                               |
+| DELETE | `/announcements/{announcement_id}?teacher_username=<username>`   | Delete an announcement                                               |
 
 ## Data Model
 
@@ -47,4 +54,10 @@ The application uses a simple data model with meaningful identifiers:
    - Name
    - Grade level
 
-All data is stored in memory, which means data will be reset when the server restarts.
+3. **Announcements** - Uses generated IDs:
+   - Message text
+   - Optional start date
+   - Required expiration date
+   - Metadata (creator and timestamps)
+
+Data is stored in MongoDB.
